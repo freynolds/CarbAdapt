@@ -13,37 +13,42 @@ struct Screen<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                if back || action != nil {
-                    HStack {
-                        if back {
-                            Button("‹ \(model.t("common.back"))") { model.pop() }
-                                .foregroundStyle(palette.text)
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    if back || action != nil {
+                        HStack {
+                            if back {
+                                Button("‹ \(model.t("common.back"))") { model.pop() }
+                                    .foregroundStyle(palette.text)
+                            }
+                            Spacer()
+                            action
                         }
-                        Spacer()
-                        action
                     }
+                    if let lead { lead }
+                    if let kicker {
+                        Text(kicker.uppercased())
+                            .font(Typeface.mono(11))
+                            .tracking(1.5)
+                            .foregroundStyle(palette.muted)
+                    }
+                    if let title {
+                        Text(title)
+                            .font(Typeface.display(32))
+                            .tracking(-1)
+                            .foregroundStyle(palette.text)
+                    }
+                    content
                 }
-                if let lead { lead }
-                if let kicker {
-                    Text(kicker.uppercased())
-                        .font(Typeface.mono(11))
-                        .tracking(1.5)
-                        .foregroundStyle(palette.muted)
-                }
-                if let title {
-                    Text(title)
-                        .font(Typeface.display(32))
-                        .tracking(-1)
-                        .foregroundStyle(palette.text)
-                }
-                content
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-            .padding(.bottom, model.hidesTabBar || model.token == nil ? 24 : 88)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            if model.token != nil && !model.hidesTabBar {
+                Color.clear.frame(height: 96)
+            }
         }
         .background(subscription ? Color.black : palette.bg)
         .foregroundStyle(subscription ? Color.white : palette.text)

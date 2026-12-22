@@ -31,9 +31,6 @@ struct WelcomeStep: View {
             PrimaryButton(title: model.t("on.start")) { model.go(.onboarding("sport")) }
             GhostButton(title: model.t("auth.login")) { model.go(.login) }
         }
-        .onAppear {
-            if model.path.isEmpty { model.go(.onboarding("welcome")) }
-        }
     }
 }
 

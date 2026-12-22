@@ -56,7 +56,8 @@ struct CalendarScreen: View {
     private func buildRows() -> [CalendarRow] {
         guard case .ready(let list) = workouts else { return [] }
         var rows: [CalendarRow] = []
-        for workout in list.workouts {
+        let workoutsList = list.workouts
+        for workout in workoutsList {
             guard let date = workout.plannedDate else { continue }
             rows.append(CalendarRow(
                 id: workout.id,
@@ -97,13 +98,19 @@ struct CalendarScreen: View {
                 ))
             }
         }
-        for test in sweat where test.scheduledFor != nil && test.workoutId == nil {
+        let listedWorkoutIds = Set(workoutsList.map(\.id))
+        for test in sweat where test.scheduledFor != nil {
+            let orphan = test.workoutId == nil
+            let completedOffCalendar = test.status == "COMPLETED" && (test.workoutId.map { !listedWorkoutIds.contains($0) } ?? true)
+            guard orphan || completedOffCalendar else { continue }
             rows.append(CalendarRow(
                 id: test.id,
                 date: test.scheduledFor ?? "",
                 route: .sweat(test.id),
                 title: model.t("type.sweat"),
-                meta: test.movedFrom.map { model.t("sweat.moved", ["date": Format.day($0, locale: model.locale, timeZone: model.zone)]) } ?? model.t("common.mustComplete"),
+                meta: test.status == "COMPLETED"
+                    ? model.t("sweat.rate")
+                    : test.movedFrom.map { model.t("sweat.moved", ["date": Format.day($0, locale: model.locale, timeZone: model.zone)]) } ?? model.t("common.mustComplete"),
                 chip: "SWEAT"
             ))
         }

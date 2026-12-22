@@ -8,11 +8,22 @@ struct RootView: View {
         let palette = Palette.resolve(theme: model.theme, system: scheme)
         VStack(spacing: 0) {
             DevBar()
-            TabView(selection: Bindable(model).tab) {
-                tabStack(.home, title: model.t("common.home"), icon: "house") { HomeScreen() }
-                tabStack(.calendar, title: model.t("common.calendar"), icon: "calendar") { CalendarScreen() }
-                tabStack(.progress, title: model.t("common.progress"), icon: "chart.xyaxis.line") { ProgressScreen() }
-                tabStack(.profile, title: model.t("common.profile"), icon: "person") { ProfileScreen() }
+            if model.token == nil {
+                NavigationStack(path: model.signedOutPathBinding) {
+                    WelcomeStep()
+                        .navigationDestination(for: Route.self) { route in
+                            destination(route)
+                                .toolbar(.hidden, for: .navigationBar)
+                        }
+                        .toolbar(.hidden, for: .navigationBar)
+                }
+            } else {
+                TabView(selection: Bindable(model).tab) {
+                    tabStack(.home, title: model.t("common.home"), icon: "house") { HomeScreen() }
+                    tabStack(.calendar, title: model.t("common.calendar"), icon: "calendar") { CalendarScreen() }
+                    tabStack(.progress, title: model.t("common.progress"), icon: "chart.xyaxis.line") { ProgressScreen() }
+                    tabStack(.profile, title: model.t("common.profile"), icon: "person") { ProfileScreen() }
+                }
             }
         }
         .environment(\.palette, palette)
@@ -27,6 +38,7 @@ struct RootView: View {
                 .navigationDestination(for: Route.self) { route in
                     destination(route)
                         .toolbar(.hidden, for: .navigationBar)
+                        .toolbar(model.hidesTabBar ? .hidden : .visible, for: .tabBar)
                 }
                 .toolbar(.hidden, for: .navigationBar)
         }

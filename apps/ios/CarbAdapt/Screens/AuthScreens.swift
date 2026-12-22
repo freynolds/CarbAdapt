@@ -29,6 +29,8 @@ struct SignupScreen: View {
         busy = true
         defer { busy = false }
         try? await model.login(id)
+        model.tab = .home
+        model.popToRoot()
         model.go(next)
     }
 }

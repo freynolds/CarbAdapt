@@ -19,11 +19,24 @@ final class AppModel {
     var locale: LocaleCode = .en
     var theme: ThemeChoice = .system
     var paths: [TabID: [Route]] = [:]
+    var signedOutPath: [Route] = []
     var tab: TabID = .home
 
     var path: [Route] {
-        get { paths[tab] ?? [] }
-        set { paths[tab] = newValue }
+        get { token == nil ? signedOutPath : (paths[tab] ?? []) }
+        set {
+            if token == nil { signedOutPath = newValue }
+            else { paths[tab] = newValue }
+        }
+    }
+
+    var hidesTabBar: Bool {
+        switch path.last {
+        case .onboarding, .onboardingMode, .signup, .login, .magic, .callback, .report:
+            return true
+        default:
+            return false
+        }
     }
 
     private let tokenKey = "carbadapt.token"
@@ -85,6 +98,7 @@ final class AppModel {
         UserDefaults.standard.set(body.user.id, forKey: athleteKey)
         token = body.token
         athleteId = body.user.id
+        signedOutPath = []
         if UserDefaults.standard.string(forKey: localeKey) == nil {
             locale = Copy.localeFromUser(body.user.locale)
         }
@@ -97,6 +111,9 @@ final class AppModel {
         token = nil
         athleteId = nil
         me = nil
+        signedOutPath = []
+        paths = [:]
+        tab = .home
     }
 
     func setLocale(_ next: LocaleCode) {
@@ -130,6 +147,22 @@ final class AppModel {
             get: { self.paths[tab] ?? [] },
             set: { self.paths[tab] = $0 }
         )
+    }
+
+    var signedOutPathBinding: Binding<[Route]> {
+        Binding(
+            get: { self.signedOutPath },
+            set: { self.signedOutPath = $0 }
+        )
+    }
+
+    func open(_ route: Route) {
+        if token == nil {
+            signedOutPath = [route]
+            return
+        }
+        tab = .home
+        paths[.home] = [route]
     }
 
     var zone: String { me?.user.timezone ?? "UTC" }

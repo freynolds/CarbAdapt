@@ -43,7 +43,7 @@ xcodebuild -project apps/ios/CarbAdapt.xcodeproj -scheme CarbAdapt \
   -configuration Debug build
 ```
 
-The simulator reaches the mock API at `http://127.0.0.1:4050`. Sign in with the demo athlete picker, or use Login / Sign up, which call `POST /dev/login-as` the same way the web app does.
+The simulator reaches the mock API at `http://127.0.0.1:4050`. Sign in with the demo athlete picker, or use Login / Sign up, which call `POST /dev/login-as` the same way the web app does. Signed-out launch shows the welcome screen with no tab bar. The callback screen opens from `carbadapt://auth/callback/garmin` (and the same path for `strava` or `trainingpeaks`).
 
 ## Milestone
 

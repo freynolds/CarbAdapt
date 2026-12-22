@@ -6,6 +6,7 @@ struct WorkoutScreen: View {
     @State private var workout: LoadState<WorkoutResponse> = .loading
     @State private var gut: GutPlanDTO?
     @State private var containers: [ContainerDTO] = []
+    @State private var sweatTestId: String?
     @State private var localGh: Int?
 
     var body: some View {
@@ -103,6 +104,9 @@ struct WorkoutScreen: View {
                 }
             }
             if gut?.tooFast == true { Text(model.t("plan.tooFast")).foregroundStyle(Brand.ember) }
+            if row.kind == "SWEAT_TEST", let sweatTestId {
+                GhostButton(title: model.t("type.sweat")) { model.go(.sweat(sweatTestId)) }
+            }
             if row.status != "PLANNED" {
                 GhostButton(title: model.t("q.kicker")) { model.go(.questionnaire(row.id)) }
             }
@@ -124,6 +128,9 @@ struct WorkoutScreen: View {
         workout = await load { try await ApiClient.send("/workouts/\(id)", token: token) }
         if let body: GutPlanResponse = try? await ApiClient.send("/gut-plan", token: token) { gut = body.plan }
         if let body: ContainerList = try? await ApiClient.send("/containers", token: token) { containers = body.containers }
+        if let body: SweatTestList = try? await ApiClient.send("/sweat-tests", token: token) {
+            sweatTestId = body.sweatTests.first { $0.workoutId == id }?.id
+        }
     }
 }
 

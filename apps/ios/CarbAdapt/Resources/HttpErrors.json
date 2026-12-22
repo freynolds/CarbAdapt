@@ -1,0 +1,42 @@
+{
+  "codes": {
+    "Unauthorized": "unauthorized",
+    "SessionExpired": "session_expired",
+    "NotFound": "not_found",
+    "AthleteNotFound": "athlete_not_found",
+    "WorkoutNotFound": "workout_not_found",
+    "ContainerNotFound": "container_not_found",
+    "ProductNotFound": "product_not_found",
+    "RaceNotFound": "race_not_found",
+    "StageNotFound": "stage_not_found",
+    "SweatTestNotFound": "sweat_test_not_found",
+    "LoadingDayNotFound": "loading_day_not_found",
+    "InvalidRequest": "invalid_request",
+    "InvalidJson": "invalid_json",
+    "MissingParameter": "missing_parameter",
+    "InvalidLoadingDay": "invalid_loading_day",
+    "WeightRequired": "weight_required",
+    "NotImplemented": "not_implemented",
+    "InternalError": "internal_error"
+  },
+  "messages": {
+    "unauthorized": "Sign in as a demo athlete first.",
+    "session_expired": "Session expired.",
+    "not_found": "Not found.",
+    "athlete_not_found": "Athlete not found.",
+    "workout_not_found": "Workout not found.",
+    "container_not_found": "Container not found.",
+    "product_not_found": "Product not found.",
+    "race_not_found": "Race not found.",
+    "stage_not_found": "Stage not found.",
+    "sweat_test_not_found": "Sweat test not found.",
+    "loading_day_not_found": "No loading day is stored for that race.",
+    "invalid_request": "Invalid request.",
+    "invalid_json": "Request body is not valid JSON.",
+    "missing_parameter": "A required parameter is missing.",
+    "invalid_loading_day": "Loading day must be d-2 or d-1.",
+    "weight_required": "Weight is required to derive breakfast.",
+    "not_implemented": "Not implemented.",
+    "internal_error": "Internal error."
+  }
+}

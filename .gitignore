@@ -13,3 +13,8 @@ coverage/
 
 npm-debug.log*
 .DS_Store
+
+apps/ios/DerivedData/
+apps/ios/**/xcuserdata/
+apps/ios/**/*.xcuserstate
+apps/ios/**/.DS_Store
